@@ -1,0 +1,311 @@
+/* Custom responsive fixes and text handling */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Line clamp utilities for consistent text truncation */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Enhanced responsive grid improvements */
+@layer utilities {
+  /* Mobile-first responsive breakpoints */
+  .grid-responsive {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  
+  @screen xs {
+    .grid-responsive {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+  }
+  
+  @screen sm {
+    .grid-responsive {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+  
+  @screen md {
+    .grid-responsive {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+  
+  @screen lg {
+    .grid-responsive {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+  
+  @screen xl {
+    .grid-responsive {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+  
+  @screen 2xl {
+    .grid-responsive {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+}
+
+/* Enhanced card layout for movie posters */
+.movie-card {
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: #1e1e1e;
+  transition: all 0.25s ease-out;
+}
+
+.movie-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.15), 0 8px 24px rgba(0,0,0,0.6);
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+  .movie-card {
+    aspect-ratio: 2/3;
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Ensure touch targets are at least 44px */
+  button, 
+  [role="button"],
+  .cursor-pointer {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Improve text readability on small screens */
+  .text-responsive {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  
+  /* Better spacing for mobile */
+  .mobile-padding {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* Tablet improvements */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .movie-card {
+    aspect-ratio: 2/3;
+  }
+  
+  .tablet-text {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+/* Desktop improvements */
+@media (min-width: 1025px) {
+  .movie-card {
+    aspect-ratio: 2/3;
+  }
+  
+  .desktop-text {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+/* Enhanced container bounds */
+.container-bounded {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.container-bounded img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Fix for horizontal scrolling on mobile */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Better font loading */
+.font-loaded {
+  font-display: swap;
+}
+
+/* Improve focus states for accessibility */
+.focus-visible:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+/* Enhanced loading states */
+.skeleton {
+  background: linear-gradient(90deg, #1e1e1e 25%, #282828 50%, #1e1e1e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Mobile touch improvements */
+@media (hover: none) and (pointer: coarse) {
+  /* Disable hover effects on touch devices */
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+  
+  .hover\:scale-\[1\.02\]:hover {
+    transform: none;
+  }
+  
+  /* Improve touch feedback */
+  .active\:scale-\[0\.98\]:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Performance improvements */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Enhanced responsive images */
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Custom scrollbar for webkit browsers */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #71717a #1e1e1e;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #71717a;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* Responsive typography scaling */
+@layer base {
+  h1 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+  
+  h2 {
+    @apply text-xl md:text-2xl lg:text-3xl;
+  }
+  
+  h3 {
+    @apply text-lg md:text-xl lg:text-2xl;
+  }
+  
+  p {
+    @apply text-sm md:text-base;
+  }
+}
+
+/* Ensure proper container constraints */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
